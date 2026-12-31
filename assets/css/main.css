@@ -2862,3 +2862,10 @@ ul.contact li:first-child .contact-i { top: .2em; } /* template removes the firs
 .method p {margin:.75rem 0 0}
 .catalog:has(.method[open]) {grid-auto-rows:auto}
 @media print {.method {display:none}}
+
+.project-state { font-size:.9rem; color:var(--ink-2); margin-bottom:.95rem }
+.project-state span {color:var(--accent); font-weight:650; margin-right:.4em}
+.catalog h4 {font-size:1rem;margin:0 0 .35rem;color:var(--ink)}
+.method h4 {margin-top:1rem}
+.catalog .method p {margin:0}
+.method summary {font-size:.94rem;line-height:1.5}

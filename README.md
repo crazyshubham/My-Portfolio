@@ -1,95 +1,37 @@
-# 🖥️ My Portfolio — Shubham Upadhyay
+# Shubham Upadhyay
 
-Personal portfolio website showcasing my data analytics and ML projects, skills, and experience.
+[Portfolio](https://crazyshubham.github.io/My-Portfolio/) · [Projects](myproject.html) · [Résumé](resume.html) · [Beyond the Code](beyond.html)
 
-🔗 **Live Site:** [crazyshubham.github.io/My-Portfolio](https://crazyshubham.github.io/My-Portfolio)
+The website covers my work in data analysis, machine learning and software development, internships at Bluestock Fintech and Narayan Software Solution, and third place at the CodeYudh Hackathon.
 
----
+## Project directory
 
-## 📄 Pages
+The homepage and projects page list the same projects alphabetically. A project can appear under multiple filters. Public repositories have source links. Private work has an email contact instead.
 
-| Page | Description |
-|------|-------------|
-| `index.html` | Home — intro and overview |
-| `resume.html` | Resume — skills, experience, projects |
-| `myproject.html` | Projects — detailed project showcase |
-| `beyond.html` | Beyond the Code — personal side |
+- AI Code Reviewer
+- AI/ML Revision Notes
+- Email & SMS Spam Classifier
+- Flask NLP
+- IIT Kanpur Virtual Lab
+- InsightScan
+- Invoice Intelligence
+- IPL Stats Arena
+- MeshConnect
+- Personal Portfolio
+- Prime Trade
+- Retake
+- SkillScraper
+- Story of Olympics
+- Vaani
 
----
+## Local preview
 
-## 🚀 Projects Featured
+Run `python -m http.server 8000 --bind 127.0.0.1` in the repository root and open http://127.0.0.1:8000/. No build step is required.
 
-### 🏏 IPL Stats Arena
-Full-stack sports analytics platform with Flask REST API and live IPL data (17 seasons, 1,000+ matches).
-- **Live:** [ipl-client.onrender.com](https://ipl-client.onrender.com)
-- **GitHub:** [crazyshubham/ipl-api](https://github.com/crazyshubham/ipl-api)
+Check the theme switch across pages, project filter counts, gallery, and PDF downloads before merging. Keep both project lists in sync. Store only public versions of the PDFs in resumes/.
 
-### 🏅 Story of Olympics
-Interactive Tableau data story analysing 135,571 athlete records across 120+ years.
-- **Live:** [Tableau Public](https://public.tableau.com/app/profile/shubham.upadhyay7079)
-- **GitHub:** [crazyshubham/Olympic-Story-Tableau-Dashboard](https://github.com/crazyshubham/Olympic-Story-Tableau-Dashboard)
+The design adapts Editorial by [HTML5 UP](https://html5up.net) under the included [license](LICENSE.txt).
 
-### 📧 Email & SMS Spam Classifier
-NLP web app achieving 98% accuracy using TF-IDF + Naive Bayes, deployed on Streamlit.
-- **GitHub:** [crazyshubham/Email-spam-classifier](https://github.com/crazyshubham/Email-spam-classifier)
+## Contact
 
----
-
-## 🛠️ Built With
-
-- HTML5, CSS3, JavaScript
-- Font Awesome Icons
-- jQuery
-
----
-
-## 📁 Project Structure
-
-```
-My-Portfolio/
-│
-├── index.html
-├── resume.html
-├── myproject.html
-├── beyond.html
-├── README.md
-└── assets/
-    ├── css/
-    │   └── main.css
-    ├── js/
-    │   ├── main.js
-    │   ├── jquery.min.js
-    │   ├── browser.min.js
-    │   ├── breakpoints.min.js
-    │   └── util.js
-    └── webfonts/
-```
-
----
-
-## ⚡ How to Run Locally
-
-```bash
-# Just open in browser directly
-index.html
-```
-No build step needed — pure HTML/CSS/JS.
-
----
-
-## 🌐 Deploy on GitHub Pages
-
-1. Go to your repo → **Settings** → **Pages**
-2. Under **Source** → select `main` branch → `/ (root)`
-3. Click **Save**
-4. Your site will be live at `https://crazyshubham.github.io/My-Portfolio`
-
----
-
-## 👤 Author
-
-**Shubham Upadhyay**
-- GitHub: [crazyshubham](https://github.com/crazyshubham)
-- LinkedIn: [shubham-upadhyay-b064a9296](https://www.linkedin.com/in/shubham-upadhyay-b064a9296)
-- Tableau: [shubham.upadhyay7079](https://public.tableau.com/app/profile/shubham.upadhyay7079)
-- Email: shubhambwh@gmail.com
+[GitHub](https://github.com/crazyshubham) · [LinkedIn](https://www.linkedin.com/in/shubham-upadhyay-b064a9296) · [Tableau](https://public.tableau.com/app/profile/shubham.upadhyay7079) · shubhambwh@gmail.com

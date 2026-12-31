@@ -145,91 +145,106 @@ b.addEventListener('click',function(e){e.stopPropagation();var n=r.getAttribute(
 <article class="project-card" data-category="ml web">
   <h3>AI Code Reviewer</h3>
   <div class="project-tags"><span class="skill-badge">Python</span><span class="skill-badge">GitPython</span><span class="skill-badge">Streamlit</span></div>
-  <p>Parses Python functions and classes, then uses Gemini to generate review comments with severity and confidence scores. Results can be exported as CSV.</p>
+  <p>I wanted a second look at my own code when I wasn't sure what to check. I built a tool that points me to specific functions and explains what I could change.</p>
+  <details class="method"><summary>How it works</summary><p>It clones a GitHub repository, parses Python syntax trees and sends code to Gemini for review. I can filter comments by severity and export them as CSV.</p></details>
   <footer><a aria-label="GitHub — AI Code Reviewer" href="https://github.com/crazyshubham/ai-code-reviewer">GitHub</a><a aria-label="View project — AI Code Reviewer" href="https://crazyshubham-ai-code-reviewer.streamlit.app">View project</a></footer>
 </article>
 <article class="project-card" data-category="ml web">
   <h3>AI/ML Revision Notes</h3>
   <div class="project-tags"><span class="skill-badge">JavaScript</span><span class="skill-badge">HTML</span><span class="skill-badge">CSS</span></div>
-  <p>A collection of 114 lessons with English and Hinglish versions. Switch languages while reviewing the same topic.</p>
+  <p>I kept rereading entire notebooks before exams and interviews. I organized my CampusX study notes by topic so I could pick up where I left off.</p>
+  <details class="method"><summary>How it works</summary><p>The site covers 114 lessons in English and Hinglish. A priority view, short notes, checklists and interview questions help me plan each session. Progress stays in the browser.</p></details>
   <footer><a aria-label="GitHub — AI/ML Revision Notes" href="https://github.com/crazyshubham/aiml-revision-notes">GitHub</a><a aria-label="View project — AI/ML Revision Notes" href="https://crazyshubham.github.io/aiml-revision-notes/">View project</a></footer>
 </article>
 <article class="project-card" data-category="ml web">
   <h3>Email &amp; SMS Spam Classifier</h3>
   <div class="project-tags"><span class="skill-badge">NLTK</span><span class="skill-badge">scikit-learn</span><span class="skill-badge">Streamlit</span></div>
-  <p>Cleans messages, converts the text to TF-IDF features and predicts spam with a multinomial Naive Bayes classifier.</p>
+  <p>I wanted to see how well a model could tell spam from legitimate messages using only the words in an email or text.</p>
+  <details class="method"><summary>How it works</summary><p>The app cleans the text with NLTK, converts it into TF-IDF features and uses multinomial Naive Bayes to classify the message as spam or ham.</p></details>
   <footer><a aria-label="GitHub — Email &amp; SMS Spam Classifier" href="https://github.com/crazyshubham/Email-spam-classifier">GitHub</a><a aria-label="View project — Email &amp; SMS Spam Classifier" href="https://aq6grlwz9isevu4pr2kmjw.streamlit.app/">View project</a></footer>
 </article>
 <article class="project-card" data-category="ml web">
   <h3>Flask NLP</h3>
   <div class="project-tags"><span class="skill-badge">Python</span><span class="skill-badge">NLTK</span><span class="skill-badge">Flask</span></div>
-  <p>Tokenizes text, tags parts of speech and extracts people, organizations and places into a table.</p>
+  <p>During my NLP coursework, I built a web app to see how a sentence becomes a list of people, places and organizations.</p>
+  <details class="method"><summary>How it works</summary><p>Flask passes the text to NLTK for tokenization, part-of-speech tagging and named entity recognition. The results appear in a table.</p></details>
   <footer><a aria-label="GitHub — Flask NLP" href="https://github.com/crazyshubham/Flask-App">GitHub</a></footer>
 </article>
 <article class="project-card" data-category="web">
   <h3>IIT Kanpur Virtual Lab</h3>
   <div class="project-tags"><span class="skill-badge">JavaScript</span><span class="skill-badge">HTML</span><span class="skill-badge">CSS</span></div>
-  <p>Contributed to the Virtual Labs experiment on three-phase induction motors. The simulation uses a browser animation to illustrate motor behavior.</p>
+  <p>At IIT Kanpur, I developed a three-phase induction motor simulation so students could experiment with a motor in their browser.</p>
+  <details class="method"><summary>How it works</summary><p>I implemented the experiment interface and used JavaScript to connect the controls to rotor motion and electrical readings as part of the Virtual Labs initiative.</p></details>
   <footer><a aria-label="GitHub — IIT Kanpur Virtual Lab" href="https://github.com/crazyshubham/exp-three-phase-induction-motor-iitk">GitHub</a><a aria-label="View project — IIT Kanpur Virtual Lab" href="https://virtual-labs.github.io/exp-three-phase-induction-motor-iitk/">View project</a></footer>
 </article>
 <article class="project-card" data-category="ml viz">
   <h3>InsightScan</h3>
   <div class="project-tags"><span class="skill-badge">Python</span><span class="skill-badge">NLTK</span><span class="skill-badge">BeautifulSoup</span></div>
-  <p>Extracts text from 82 articles and exports 13 sentiment and readability measures per article to Excel, alongside the source URL and ID.</p>
+  <p>The project compares language across 82 web articles. Each article has a source link and a separate set of sentiment and readability measures.</p>
+  <details class="method"><summary>How it works</summary><p>BeautifulSoup extracts the article text. Python and NLTK calculate 13 measures, including polarity, word counts and the fog index, and export them to Excel.</p></details>
   <footer><a aria-label="GitHub — InsightScan" href="https://github.com/crazyshubham/InsightScan">GitHub</a><a aria-label="View project — InsightScan" href="https://crazyshubham.github.io/InsightScan/">View project</a></footer>
 </article>
 <article class="project-card" data-category="ml viz web">
   <h3>Invoice Intelligence</h3>
   <div class="project-tags"><span class="skill-badge">Python</span><span class="skill-badge">scikit-learn</span><span class="skill-badge">Streamlit</span></div>
-  <p>Includes separate models for estimating freight costs and flagging invoices for manual review. The interface accepts invoice totals and item quantities.</p>
+  <p>I used vendor invoices to practice two different machine learning tasks on the same business problem: estimating freight costs and flagging invoices for review.</p>
+  <details class="method"><summary>How it works</summary><p>The training scripts compare regression models for freight costs and train a random forest classifier for invoice flags. Streamlit provides separate input forms for both tasks.</p></details>
   <footer><a aria-label="GitHub — Invoice Intelligence" href="https://github.com/crazyshubham/-Invoice-Intelligence-System">GitHub</a></footer>
 </article>
 <article class="project-card" data-category="web viz">
   <h3>IPL Stats Arena</h3>
   <div class="project-tags"><span class="skill-badge">Flask</span><span class="skill-badge">Pandas</span><span class="skill-badge">REST API</span></div>
-  <p>Combines a web client and a separate statistics API. Compare teams head to head or look up batting and bowling records across more than 1,000 matches.</p>
+  <p>I play cricket and wanted a quicker way to compare IPL teams and look up player records. I built a dashboard around the questions I ask while following a match.</p>
+  <details class="method"><summary>How it works</summary><p>A Flask client queries a separate REST API. Pandas aggregates match and ball-by-ball data for team comparisons, batting records and bowling statistics.</p></details>
   <footer><a aria-label="Client — IPL Stats Arena" href="https://github.com/crazyshubham/ipl-client">Client</a><a aria-label="API — IPL Stats Arena" href="https://github.com/crazyshubham/ipl-api">API</a><a aria-label="View project — IPL Stats Arena" href="https://ipl-client.onrender.com">View project</a></footer>
 </article>
 <article class="project-card" data-category="mobile">
   <h3>MeshConnect</h3>
   <div class="project-tags"><span class="skill-badge">Kotlin</span><span class="skill-badge">Android</span><span class="skill-badge">LightGBM</span></div>
-  <p>Android prototype for offline messaging. The repository includes identity management, QR verification and a model for predicting link quality.</p>
+  <p>Our final-year team wanted people nearby to stay in touch when networks fail during a disaster, or when a group needs to communicate offline.</p>
+  <details class="method"><summary>How it works</summary><p>The Android prototype explores peer-to-peer messaging. The published Kotlin modules cover identity management, QR verification and link quality prediction.</p></details>
   <footer><a aria-label="GitHub — MeshConnect" href="https://github.com/crazyshubham/meshconnect">GitHub</a></footer>
 </article>
 <article class="project-card" data-category="web">
   <h3>Personal Portfolio</h3>
   <div class="project-tags"><span class="skill-badge">HTML</span><span class="skill-badge">CSS</span><span class="skill-badge">JavaScript</span></div>
-  <p>A responsive site with light and dark themes, project filters, a certificate gallery and downloadable résumés.</p>
+  <p>This site brings my projects, internships and certificates together. Each project has the same space, with filters for different areas of work.</p>
+  <details class="method"><summary>How it works</summary><p>The site uses static pages, locally hosted fonts and a saved light or dark theme. Three role-specific résumés are available as PDFs.</p></details>
   <footer><a aria-label="GitHub — Personal Portfolio" href="https://github.com/crazyshubham/My-Portfolio">GitHub</a><a aria-label="View project — Personal Portfolio" href="index.html">View project</a></footer>
 </article>
 <article class="project-card" data-category="viz web">
   <h3>Prime Trade</h3>
   <div class="project-tags"><span class="skill-badge">Pandas</span><span class="skill-badge">JavaScript</span><span class="skill-badge">Chart.js</span></div>
-  <p>Compares trading results for 32 Hyperliquid traders across Bitcoin market sentiment categories using the 2024 Fear &amp; Greed Index.</p>
+  <p>I explored a trading dataset to see how results varied with market sentiment. I compared 32 traders across the categories of the Bitcoin Fear &amp; Greed Index.</p>
+  <details class="method"><summary>How it works</summary><p>I matched Hyperliquid trades with daily sentiment readings for 2024. The dashboard compares profit and win rates across groups without assuming that sentiment caused the difference.</p></details>
   <footer><a aria-label="GitHub — Prime Trade" href="https://github.com/crazyshubham/Prime_Trade">GitHub</a><a aria-label="View project — Prime Trade" href="https://crazyshubham.github.io/Prime_Trade/">View project</a></footer>
 </article>
 <article class="project-card" data-category="mobile web voice">
   <h3>Retake</h3>
   <div class="project-tags"><span class="skill-badge">TypeScript</span><span class="skill-badge">Capacitor</span><span class="skill-badge">Web Audio</span></div>
-  <p>Records voiceovers line by line on Android and the web. Replay a take, replace a line, reduce background noise and export the combined recording.</p>
+  <p>I watched friends trim long voiceovers just to fix one wrong line. I built Retake so they could record that line again, keep the good takes and export one finished track.</p>
+  <details class="method"><summary>How it works</summary><p>The Android and web recorder stores separate takes for each line. It also supports playback, trimming, noise reduction and transcription.</p></details>
   <footer><a aria-label="Ask about it — Retake" href="mailto:shubhambwh@gmail.com?subject=Retake">Ask about it</a></footer>
 </article>
 <article class="project-card" data-category="ml web">
   <h3>SkillScraper</h3>
   <div class="project-tags"><span class="skill-badge">Next.js</span><span class="skill-badge">TypeScript</span><span class="skill-badge">Genkit</span></div>
-  <p>A résumé parsing prototype that sends a document to Gemini, requests a structured list of skills and displays the results as tags.</p>
+  <p>While writing my résumé, I wanted to know which skills came through and how they matched a job title. I started by making the skills visible.</p>
+  <details class="method"><summary>How it works</summary><p>The prototype accepts a document, requests a structured list of skills from Gemini through Genkit and displays the results as tags.</p></details>
   <footer><a aria-label="GitHub — SkillScraper" href="https://github.com/crazyshubham/my-resume-app">GitHub</a></footer>
 </article>
 <article class="project-card" data-category="viz">
   <h3>Story of Olympics</h3>
   <div class="project-tags"><span class="skill-badge">Tableau</span><span class="skill-badge">Data visualization</span></div>
-  <p>Three interactive views explore Olympic participation and medal counts over time. Compare countries and events using maps and filters.</p>
+  <p>Olympic records were my first hands-on introduction to data cleaning and analysis. I used the cleaned data to explore how participation and medal counts changed over time.</p>
+  <details class="method"><summary>How it works</summary><p>I built a three-part Tableau story with maps and interactive filters to compare countries, events and years.</p></details>
   <footer><a aria-label="GitHub — Story of Olympics" href="https://github.com/crazyshubham/Olympic-Story-Tableau-Dashboard">GitHub</a><a aria-label="View project — Story of Olympics" href="https://public.tableau.com/views/OlympicStory_17784968513600/StoryofOlympics">View project</a></footer>
 </article>
 <article class="project-card" data-category="ml voice">
   <h3>Vaani</h3>
   <div class="project-tags"><span class="skill-badge">Python</span><span class="skill-badge">Speech recognition</span><span class="skill-badge">TTS</span></div>
-  <p>A voice-controlled desktop prototype for Hindi, English and Hinglish. Combines wake-word detection, speech recognition and spoken responses.</p>
+  <p>I wanted to open apps and start everyday tasks by speaking to my computer instead of repeatedly typing commands.</p>
+  <details class="method"><summary>How it works</summary><p>This desktop prototype combines wake-word detection, speech recognition and spoken replies. It is designed for Hindi, English and Hinglish commands.</p></details>
   <footer><a aria-label="Ask about it — Vaani" href="mailto:shubhambwh@gmail.com?subject=Vaani">Ask about it</a></footer>
 </article>
 </div>

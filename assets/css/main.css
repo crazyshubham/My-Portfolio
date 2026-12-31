@@ -2834,7 +2834,7 @@ ul.contact li:first-child .contact-i { top: .2em; } /* template removes the firs
 .catalog .project-card {display:flex;flex-direction:column;min-width:0;margin:0;padding:1.35rem}
 .catalog .project-card[hidden] {display:none}
 .catalog .project-card footer,.downloads {display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;font-weight:600}
-.catalog .project-card footer {margin-top:auto;padding-top:.85rem;border-top:1px solid var(--line)}
+.catalog .project-card footer {margin-top:0;padding-top:.85rem;border-top:1px solid var(--line)}
 .catalog .project-card p {margin-bottom:1rem}
 .catalog-link, .downloads {margin:1.4rem 0}
 .catalog .project-card h3 {overflow-wrap:anywhere}
@@ -2854,3 +2854,11 @@ ul.contact li:first-child .contact-i { top: .2em; } /* template removes the firs
   #banner ul.actions li {padding:0}
   #banner ul.actions .button {width:100%}
 }
+
+.method {margin-top:auto;padding-bottom:1rem}
+.method summary {cursor:pointer;color:var(--accent);font-weight:600;display:list-item;list-style:disclosure-closed inside}
+.method[open] summary {list-style-type:disclosure-open}
+.method summary:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.method p {margin:.75rem 0 0}
+.catalog:has(.method[open]) {grid-auto-rows:auto}
+@media print {.method {display:none}}

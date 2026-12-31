@@ -260,3 +260,185 @@
 			});
 
 })(jQuery);
+
+
+/* ==========================================================================
+   Portfolio enhancements (vanilla JS)
+   1. Light/dark theme toggle        2. Skill bars fill on scroll (and in print)
+   3. Current page in menu           4. Click-to-zoom lightbox (a.zoom links)
+   5. Project filter chips           6. Print / save-as-PDF button
+   7. Calmer videos for reduced-motion visitors
+   ========================================================================== */
+(function () {
+	'use strict';
+
+	var root = document.documentElement;
+	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	// Safety net: if the window "load" event is delayed (slow or blocked requests), still reveal the page.
+	window.setTimeout(function () { document.body.classList.remove('is-preload'); }, 1500);
+
+	function store(key, value) {
+		try {
+			if (value === undefined) return localStorage.getItem(key);
+			localStorage.setItem(key, value);
+		} catch (e) { return null; }
+	}
+
+	// 1. Theme ---------------------------------------------------------------
+	function systemPrefersDark() {
+		return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+	}
+	function currentTheme() {
+		return root.getAttribute('data-theme') || 'light';
+	}
+
+	var saved = store('theme');
+	if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+
+	// The theme toggle button lives in the HTML and has its own inline script.
+
+	// 2. Skill bars ----------------------------------------------------------
+	var fills = document.querySelectorAll('.skill-bar-fill');
+	if (fills.length && 'IntersectionObserver' in window && !reduceMotion) {
+		var targets = [];
+		fills.forEach(function (el) {
+			targets.push(el.style.width);
+			el.style.width = '0%';
+		});
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (!entry.isIntersecting) return;
+				var i = Array.prototype.indexOf.call(fills, entry.target);
+				entry.target.style.width = targets[i];
+				io.unobserve(entry.target);
+			});
+		}, { threshold: 0.4 });
+		fills.forEach(function (el) { io.observe(el); });
+		// Printing from the top of the page: make sure every bar is full.
+		window.addEventListener('beforeprint', function () {
+			fills.forEach(function (el, i) { el.style.width = targets[i]; });
+		});
+	}
+
+	// 3. Current page in menu (also set in the HTML; this is a safety net) ---
+	var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+	document.querySelectorAll('#menu a[href]').forEach(function (a) {
+		var file = (a.getAttribute('href').split('/').pop() || '').toLowerCase();
+		if (file === here) {
+			a.classList.add('is-current');
+			a.setAttribute('aria-current', 'page');
+		}
+	});
+
+	// 4. Lightbox: <a class="zoom" href="full-size.jpg"><img ...></a> ---------
+	var zoomLinks = document.querySelectorAll('a.zoom');
+	if (zoomLinks.length) {
+		var box = document.createElement('div');
+		box.className = 'lightbox';
+		box.setAttribute('role', 'dialog');
+		box.setAttribute('aria-modal', 'true');
+		box.setAttribute('aria-label', 'Enlarged image');
+		var big = document.createElement('img');
+		var close = document.createElement('button');
+		close.type = 'button';
+		close.className = 'lightbox-close';
+		close.setAttribute('aria-label', 'Close');
+		close.innerHTML = '&times;';
+		box.appendChild(big);
+		box.appendChild(close);
+		document.body.appendChild(box);
+
+		var lastFocus = null;
+		var openBox = function (href, alt, from) {
+			lastFocus = from;
+			big.src = href;
+			big.alt = alt || '';
+			box.classList.add('is-open');
+			close.focus();
+		};
+		var shut = function () {
+			box.classList.remove('is-open');
+			if (lastFocus && lastFocus.focus) lastFocus.focus();
+		};
+
+		zoomLinks.forEach(function (a) {
+			a.addEventListener('click', function (e) {
+				if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let "open in new tab" work
+				e.preventDefault();
+				e.stopPropagation();
+				var im = a.querySelector('img');
+				openBox(a.getAttribute('href'), im ? im.alt : '', a);
+			});
+		});
+		box.addEventListener('click', function (e) { e.stopPropagation(); shut(); });
+		document.addEventListener('keydown', function (e) {
+			if (!box.classList.contains('is-open')) return;
+			if (e.key === 'Escape') shut();
+			if (e.key === 'Tab') { e.preventDefault(); close.focus(); } // keep focus inside the dialog
+		});
+	}
+
+	// 5. Project filters -----------------------------------------------------
+	var cards = document.querySelectorAll('.project-card[data-category]');
+	if (cards.length) {
+		var groups = [
+			['all', 'All'],
+			['ml', 'AI, ML & NLP'],
+			['viz', 'Analytics & visualisation'],
+			['web', 'Web apps'],
+			['mobile', 'Mobile'],
+			['voice', 'Voice tools']
+		];
+		var bar = document.createElement('div');
+		bar.className = 'filter-bar';
+		bar.setAttribute('role', 'group');
+		bar.setAttribute('aria-label', 'Filter projects');
+		var status = document.createElement('p');
+		status.className = 'filter-status';
+		status.setAttribute('aria-live', 'polite');
+
+		var inGroup = function (card, key) {
+			return key === 'all' || card.getAttribute('data-category').split(' ').indexOf(key) > -1;
+		};
+		var chips = groups.map(function (g) {
+			var count = Array.prototype.filter.call(cards, function (c) { return inGroup(c, g[0]); }).length;
+			var b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'chip';
+			b.textContent = g[1] + ' (' + count + ')';
+			b.setAttribute('aria-pressed', g[0] === 'all' ? 'true' : 'false');
+			b.addEventListener('click', function () { apply(g[0]); });
+			bar.appendChild(b);
+			return b;
+		});
+		var apply = function (key) {
+			var shown = 0;
+			cards.forEach(function (card) {
+				var show = inGroup(card, key);
+				card.hidden = !show;
+				if (show) shown++;
+			});
+			chips.forEach(function (b, i) { b.setAttribute('aria-pressed', groups[i][0] === key ? 'true' : 'false'); });
+			status.textContent = key === 'all' ? '' : 'Showing ' + shown + ' of ' + cards.length + ' projects';
+		};
+		var catalog = cards[0].parentNode;
+		catalog.before(bar);
+		catalog.before(status);
+	}
+
+	// 6. Print / save as PDF -------------------------------------------------
+	document.querySelectorAll('[data-print]').forEach(function (b) {
+		b.hidden = false;
+		b.addEventListener('click', function () { window.print(); });
+	});
+
+	// 7. Videos: don't autoplay for people who asked for less motion ---------
+	if (reduceMotion) {
+		document.querySelectorAll('video[autoplay]').forEach(function (v) {
+			v.removeAttribute('autoplay');
+			v.pause();
+			v.controls = true;
+		});
+	}
+})();
